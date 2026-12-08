@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Boul'Accra | French bakery in East Legon, Accra</title>
+<meta name="description" content="Croissants, brioche, sourdough and made-to-order cakes, baked from scratch at 2 Palm St, East Legon. Order ahead on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://josephbortey2003-droid.github.io/laboulaccra-demo/">
+<meta property="og:title" content="La Boul'Accra | French bakery in East Legon, Accra">
+<meta property="og:description" content="Croissants, Danishes, sourdough and made-to-order cakes, baked from scratch at 2 Palm St, East Legon. Order on WhatsApp.">
+<meta property="og:image" content="https://josephbortey2003-droid.github.io/laboulaccra-demo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Birthstone&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--flour:#ecd8ba;--crust:#9a4b19;--deep:#2a1a10;--butter:#e8b04a;--board:#23251f;--chalk:#efe9dc;--mut:#6b5443;
+--s1:16px;--s2:18px;--lede:clamp(20px,1.7vw,24px);--s3:clamp(26px,2.4vw,32px);--s4:clamp(42px,5.6vw,76px);--s5:clamp(54px,8vw,101px);--meta:13px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Literata,Georgia,serif;font-size:var(--s2);line-height:1.55;color:var(--deep);background:var(--flour)}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+.script{font-family:Birthstone,cursive;font-weight:400;line-height:.9}
+/* flour texture used on light sections */
+.floured{background:var(--flour) radial-gradient(rgba(154,75,25,.09) 1px,transparent 1.4px) 0 0/22px 22px}
+/* preloader: a scored boule */
+#pre{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--flour);transition:opacity .4s}
+#pre svg{width:120px;height:120px}
+#pre .loaf{fill:#c98a4b;transform-origin:50% 50%;animation:rise .7s cubic-bezier(.3,1.4,.5,1) both}
+#pre .score{stroke:#f6eee2;stroke-width:5;stroke-linecap:round;fill:none;stroke-dasharray:60;stroke-dashoffset:60;animation:cut .35s .45s ease-out forwards}
+@keyframes rise{from{transform:scale(.4)}to{transform:scale(1)}}@keyframes cut{to{stroke-dashoffset:0}}
+body.open #pre{opacity:0;pointer-events:none}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;color:#fff;transition:background .3s,color .3s}
+header.solid{background:rgba(236,216,186,.97);color:var(--deep);box-shadow:0 1px 0 rgba(42,26,16,.12)}
+.brand{font-size:var(--s2);font-style:italic;font-weight:600;text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:30px;align-items:center;font-size:16px;font-weight:600}nav a{text-decoration:none}
+nav .wa{border:1.5px solid currentColor;padding:8px 16px;border-radius:40px}
+.burger{display:none;background:none;border:0;color:inherit;font-size:26px;cursor:pointer}
+/* hero: circle reveal */
+.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:var(--deep)}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .mask{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+body.open .hero .mask{clip-path:circle(75% at 50% 50%)}
+.hero .mask::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,4,.55),rgba(0,0,0,0) 22%),linear-gradient(0deg,rgba(30,15,5,.9),rgba(30,15,5,.55) 40%,rgba(0,0,0,0) 70%),linear-gradient(90deg,rgba(30,15,5,.45),rgba(0,0,0,0) 60%)}
+.hcopy{position:absolute;left:5vw;right:5vw;bottom:8vh;z-index:2;max-width:980px}
+.hero h1{margin:0 0 26px;font-size:var(--s5);text-shadow:0 2px 24px rgba(0,0,0,.35);font-weight:400;line-height:.95;letter-spacing:-.02em;z-index:2}
+.hero h1 em{font-style:italic;font-weight:600}
+.line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}.line>span{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+body.ready .line>span{transform:none}body.ready .line:nth-child(2)>span{transition-delay:.12s}
+.hero .side{display:flex;align-items:center;gap:22px 30px;flex-wrap:wrap;max-width:760px;font-size:var(--lede);line-height:1.45;opacity:0;transform:translateY(14px);transition:.8s .35s}
+body.ready .hero .side{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--butter);color:var(--deep);font-weight:600;font-size:17px;padding:15px 26px;border-radius:40px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f2c467}
+.side p{margin:0 0 16px}
+.hero .side p{margin:0;flex:1 1 380px;max-width:30ch;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+/* counter (chalkboard) */
+section{padding:clamp(70px,10vw,130px) 5vw}
+h2{font-size:var(--s4);font-weight:400;line-height:1;margin:0 0 .3em;letter-spacing:-.02em}
+h2 .script{font-size:1.15em;color:var(--crust)}
+.board{background:var(--board);color:var(--chalk);background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.07),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(255,255,255,.05),transparent 55%),repeating-linear-gradient(115deg,rgba(255,255,255,.015) 0 2px,transparent 2px 9px)}
+.board h2 .script{color:var(--butter)}
+.board .intro{max-width:34ch;color:#e3dccd;font-size:var(--lede);line-height:1.45;margin:0 0 56px}
+.counter{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(30px,4vw,60px);align-items:start}
+.star{grid-row:span 2}
+.star img{border-radius:8px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.star h3{font-size:var(--s3);font-weight:600;margin:20px 0 4px;font-style:italic}
+.star p{margin:0;color:#cfc6b4;font-size:var(--s1)}
+.col h3{font-family:Birthstone,cursive;font-weight:400;font-size:var(--s3);color:var(--butter);margin:0 0 10px;border-bottom:1px dashed rgba(239,233,220,.3);padding-bottom:6px}
+.col ul{list-style:none;margin:0 0 40px;padding:0}
+.col li{padding:7px 0;display:flex;justify-content:space-between;gap:12px}
+.col li small{color:#a89e8b;font-size:var(--s1);font-style:italic;text-align:right}
+.board .foot{margin-top:14px;font-size:var(--s1);color:#c9c0ae}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:#2f312a;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pc div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .tag{font-size:var(--meta);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--butter)}
+.pc h3{margin:2px 0 4px;font-size:24px;font-weight:600;line-height:1.15}
+.pc p{margin:0;color:#e3dccd;font-size:17px;line-height:1.5;flex:1}
+.pc a{color:var(--butter);font-weight:600;font-size:17px;text-decoration:none;margin-top:12px}
+.pc.big{grid-column:span 2;grid-row:span 2}.pc.big img{aspect-ratio:auto;flex:1;min-height:320px}.pc.big h3{font-size:var(--s3)}.pc.big p{font-size:var(--s2)}.pc.big div{flex:0}
+.pc.xmas{grid-column:span 2;flex-direction:row}.pc.xmas img{width:45%;aspect-ratio:auto}
+.breads{margin-top:60px;max-width:760px}.breads h3{font-family:Birthstone,cursive;font-weight:400;font-size:var(--s3);color:var(--butter);margin:0 0 10px}
+.breads ul{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}.breads li{font-size:var(--s2);display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(239,233,220,.25);break-inside:avoid}
+.breads b{font-weight:600;color:var(--chalk);white-space:nowrap}
+/* cakes */
+.cakes{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center;background:#e2bd8b radial-gradient(circle at 90% 10%,rgba(232,176,74,.18),transparent 40%)}
+.cakes .pics{position:relative}
+.cakes .pics img:first-child{border-radius:300px 300px 12px 12px;aspect-ratio:3/4.3;object-fit:cover;width:82%}
+.cakes .pics img:last-child{position:absolute;right:0;bottom:-30px;width:46%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #e2bd8b}
+.order{background:#fff;border-radius:14px;padding:clamp(22px,3vw,36px);box-shadow:0 20px 50px rgba(90,50,20,.1)}
+.order label{display:block;font-size:16px;font-weight:600;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-family:inherit;font-size:16px;border:1.5px solid #e3d5c2;background:#fff;color:var(--deep);padding:9px 15px;border-radius:30px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--crust);border-color:var(--crust);color:#fff}
+.order input{width:100%;font:inherit;font-size:var(--s2);padding:12px 14px;border:1.5px solid #e3d5c2;border-radius:10px;background:#fffdf9}
+.order .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.order .btn{margin-top:24px;width:100%;justify-content:center;background:var(--crust);color:#fff;font-size:var(--s2)}
+.order .note{font-size:var(--s1);color:var(--mut);margin:12px 0 0;text-align:center}
+.serves{font-size:var(--s1);color:var(--mut);margin:6px 0 0}
+/* regulars */
+.regs h2{max-width:900px}
+.reg{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:50px;align-items:start}
+.lede{font-size:var(--lede);line-height:1.45;max-width:34ch;margin:0 0 30px}
+h2{text-wrap:balance}.script{white-space:nowrap}
+.q{background:#fbf1e2;border-radius:12px;padding:26px;position:relative;box-shadow:0 1px 0 #eadcc8}
+.q b{display:block;font-size:var(--s3);font-weight:600;font-style:italic;color:var(--crust);margin-bottom:10px;line-height:1.1}
+.q p{margin:0 0 16px;font-size:var(--s2);line-height:1.55}
+.q span{font-size:15px;font-weight:600;color:var(--mut)}
+.q.big{grid-column:span 6;grid-row:span 2;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.q.big img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.q.big div{padding:26px}
+.q.s{grid-column:span 3}
+.q.w{grid-column:span 6}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:end;background:var(--crust);color:#fff;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.4px);background-size:22px 22px}
+.visit h2 .script{color:var(--butter)}
+.visit img{border-radius:12px;aspect-ratio:3/4;object-fit:cover;width:100%;max-height:640px}
+.visit dl{margin:30px 0;display:grid;grid-template-columns:auto 1fr;gap:12px 26px;font-size:var(--s2)}
+.visit dt{font-size:var(--meta);letter-spacing:.12em;text-transform:uppercase;opacity:.92;padding-top:3px}.visit dd{margin:0}
+.visit blockquote{margin:0 0 30px;font-style:italic;font-size:var(--lede);line-height:1.45;border-left:3px solid var(--butter);padding-left:16px}
+.visit blockquote span{display:block;font-style:normal;font-size:var(--s1);opacity:.8;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #fff}
+footer{padding:30px 5vw;font-size:15px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+ nav{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;align-items:flex-start;gap:22px;padding:90px 7vw 40px;background:var(--flour);color:var(--deep);font-size:var(--s3);transform:translateY(-105%);transition:transform .4s}
+ nav.open{transform:none}.burger{display:block;position:relative;z-index:2}
+ header.menu{color:var(--deep)}
+
+ .hcopy{bottom:6vh}.hero .side{font-size:19px;gap:18px}
+ .pc.big img{min-height:0;aspect-ratio:4/3;flex:none}
+ .cakes,.visit{grid-template-columns:1fr}.menu{grid-template-columns:1fr 1fr}.pc.big,.pc.xmas{grid-column:span 2}.pc.xmas{flex-direction:column}.pc.xmas img{width:100%}.breads ul{columns:1}.star{grid-row:auto}
+ .cakes .pics{margin-bottom:40px}
+ .reg{grid-template-columns:1fr}.q.big,.q.s,.q.w{grid-column:auto}
+ .order .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:560px){.menu{grid-template-columns:1fr}.pc.big,.pc.xmas{grid-column:auto}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<div id="pre" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="loaf" cx="60" cy="60" r="52"/><path class="score" d="M34 60 L86 60 M60 34 L60 86"/></svg></div>
+
+<header id="hd">
+  <a class="brand" href="#top">La Boul’Accra</a>
+  <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="nv">
+    <a href="#counter">The counter</a><a href="#cakes">Cakes</a><a href="#visit">Find us</a>
+    <a class="wa" href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20">Order on WhatsApp</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="mask">
+    <picture><source media="(max-width:900px)" srcset="img/viennoiserie.webp"><img src="img/baguette.webp" alt="A fresh baguette from La Boul’Accra, sliced on a board"></picture>
+  </div>
+  <div class="hcopy">
+  <h1><span class="line"><span>Baked this morning,</span></span><span class="line"><span><em>in East Legon.</em></span></span></h1>
+  <div class="side">
+    <p>Croissants, brioche, sourdough and cakes, made from scratch on Palm Street. Order ahead and pick it up warm.</p>
+    <a class="btn" href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20">Order on WhatsApp →</a>
+  </div>
+  </div>
+</section>
+
+<section class="board" id="counter">
+  <h2 class="rv">On the <span class="script">counter</span></h2>
+  <p class="intro rv">Real photos of what we bake. Tap “Order this” and it opens WhatsApp with the item already written.</p>
+  <div class="menu"><article class="pc big rv"><img src="img/viennoiserie.webp" alt="Pain suisse &amp; madeleines from La Boul’Accra" loading="lazy"><div><span class="tag">Most ordered</span><h3>Pain suisse &amp; madeleines</h3><p>Croissants, pain suisse and madeleines in one box. Made for the office or a family breakfast.</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Pain%20suisse%20%26%20madeleines">Order this →</a></div></article><article class="pc  rv"><img src="img/danish.webp" alt="Danishes from La Boul’Accra" loading="lazy"><div><span class="tag">Viennoiserie</span><h3>Danishes</h3><p>Four flavours: mango, strawberry, feta &amp; olives, feta &amp; tomato. Order Tue–Sat.</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Danishes">Order this →</a></div></article><article class="pc  rv"><img src="img/baguette.webp" alt="Baguette from La Boul’Accra" loading="lazy"><div><span class="tag">Bread</span><h3>Baguette</h3><p>GH₵20 regular · GH₵57 obolo</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Baguette">Order this →</a></div></article><article class="pc rv"><img src="img/croissant.webp" alt="Croissant from La Boul’Accra" loading="lazy"><div><span class="tag">Viennoiserie</span><h3>Croissant</h3><p>Flaky and buttery, baked fresh. The item reviewers mention most.</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Croissant">Order this →</a></div></article><article class="pc  rv"><img src="img/rolls.webp" alt="Cinnamon babka from La Boul’Accra" loading="lazy"><div><span class="tag">Bread</span><h3>Cinnamon babka</h3><p>Soft, swirled and best with coffee.</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Cinnamon%20babka">Order this →</a></div></article><article class="pc  rv"><img src="img/quiche.webp" alt="Quiche from La Boul’Accra" loading="lazy"><div><span class="tag">Savoury</span><h3>Quiche</h3><p>Whole or by the slice for lunch.</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Quiche">Order this →</a></div></article><article class="pc  rv"><img src="img/cookie.webp" alt="Chocolate chip cookie from La Boul’Accra" loading="lazy"><div><span class="tag">Sweet</span><h3>Chocolate chip cookie</h3><p>“A little crispy, a little gooey, and loaded with chocolate.”</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Chocolate%20chip%20cookie">Order this →</a></div></article><article class="pc  rv"><img src="img/fraisier.webp" alt="Strawberry cake from La Boul’Accra" loading="lazy"><div><span class="tag">Cake</span><h3>Strawberry cake</h3><p>Fresh strawberries on top. Order ahead for birthdays.</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Strawberry%20cake">Order this →</a></div></article><article class="pc  rv"><img src="img/millefeuille.webp" alt="Mille-feuille from La Boul’Accra" loading="lazy"><div><span class="tag">Cake</span><h3>Mille-feuille</h3><p>Crisp pastry layers and cream.</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Mille-feuille">Order this →</a></div></article><article class="pc xmas rv"><img src="img/chochouse.webp" alt="Santa’s Chocolate House from La Boul’Accra" loading="lazy"><div><span class="tag">Christmas special</span><h3>Santa’s Chocolate House</h3><p>Vanilla sponge, hazelnut praline, chocolate mousse and ganache, with a gingerbread house on top.</p><a href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20Santa%E2%80%99s%20Chocolate%20House">Order this →</a></div></article></div>
+  <div class="breads rv"><h3>Bread prices</h3><ul><li><span>Baguette</span><b>GH₵20 · 57 obolo</b></li><li><span>Baguette with grains</span><b>GH₵52 · 80 obolo</b></li><li><span>Boule</span><b>GH₵17 · 57 obolo</b></li><li><span>Whole wheat</span><b>GH₵42 · 65 obolo</b></li><li><span>Multigrain</span><b>GH₵53 · 80 obolo</b></li><li><span>Ciabatta</span><b>GH₵26</b></li><li><span>Focaccia, rosemary &amp; sea salt</span><b>GH₵71</b></li><li><span>Country loaf, 72-hour</span><b>GH₵60 · 120 obolo</b></li><li><span>Seeded country loaf</span><b>GH₵120</b></li><li><span>Mini bread box, 16 pieces</span><b>GH₵129</b></li></ul><p class="foot">From our 2025 bread menu. Prices may have changed, so message 050 577 5698 to confirm.</p></div>
+</section>
+
+<section class="cakes" id="cakes">
+  <div class="pics rv">
+    <img src="img/fraisier.webp" alt="A strawberry cake topped with fresh strawberries" loading="lazy">
+    <img src="img/millefeuille.webp" alt="A slice of mille-feuille dusted with sugar" loading="lazy">
+  </div>
+  <div class="rv">
+    <h2>A cake for <span class="script">the day</span></h2>
+    <p class="lede">Tell us how many people it’s for, so the size is right. We’ll reply with flavours and a price.</p>
+    <div class="order">
+      <label>How many people?</label>
+      <div class="chips" data-g="people"><button>6</button><button>10</button><button>15</button><button>20</button><button>30+</button></div>
+      <p class="serves" id="sv">Pick a number and we’ll size the cake to it.</p>
+      <label>Flavour</label>
+      <div class="chips" data-g="flav"><button>Chocolate</button><button>Vanilla</button><button>Carrot</button><button>Strawberry</button><button>Not sure yet</button></div>
+      <div class="row">
+        <div><label for="dt">For which date?</label><input id="dt" type="date"></div>
+        <div><label for="wr">Writing on the cake</label><input id="wr" placeholder="Happy birthday Ama"></div>
+      </div>
+      <a class="btn" id="send" href="#" target="_blank" rel="noopener">Send cake request on WhatsApp</a>
+      <p class="note">Please order a few days ahead.</p>
+    </div>
+  </div>
+</section>
+
+<section class="regs floured">
+  <h2 class="rv">What regulars <span class="script">come back for</span></h2>
+  <div class="reg">
+    <div class="q big rv"><img src="img/rolls.webp" alt="A plate of cinnamon rolls" loading="lazy"><div><b>Croissants &amp; pain suisse</b><p>“Best bakery in Accra. I love thier croissants and pain suisse.”</p><span>Sonia Laryea, Google review</span></div></div>
+    <div class="q s rv"><b>Whole wheat</b><p>“Their whole wheat bread is to die for!”</p><span>Barbara Otieku</span></div>
+    <div class="q s rv"><b>Brioche</b><p>“I'm pleased with their brioche plain bread everytime I order, as it's my go-to main for breakfast.”</p><span>Vanessa D</span></div>
+    <div class="q w rv"><b>Sourdough, to Kumasi</b><p>“I live in kumasi(250km away from them), I ordered sourdough bread, I received it the next day perfectly packed as if I picked it by myself”</p><span>Fatima Mroue</span></div>
+    <div class="q w rv"><b>Birthday cake</b><p>“I placed my order a couple of weeks before my daughter's birthday, and everything went seamlessly.”</p><span>Lily Amponsah</span></div>
+    <div class="q s rv"><b>Quiche</b><p>“Excellent bread, croissants, quiche and cakes - all very high quality.”</p><span>Benjamin Schunke</span></div>
+    <div class="q s rv"><b>Everything</b><p>“Best pastries in town....at La Boul' everything is homemade and baked from scratch”</p><span>Abdo Toura</span></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="rv">
+    <h2>Follow the <span class="script">smell of bread</span></h2>
+    <blockquote>“Noticed it by the nice bread smell down the street”<span>Ibrahim Azzam, Google review</span></blockquote>
+    <dl>
+      <dt>Where</dt><dd>2 Palm St, East Legon, Accra</dd>
+      <dt>Call</dt><dd><a href="tel:+233505775698">050 577 5698</a></dd>
+      <dt>Rated</dt><dd>4.8 on Google, from 101 reviews</dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/laboulaccra/" target="_blank" rel="noopener">@laboulaccra</a></dd>
+    </dl>
+    <div class="btns">
+      <a class="btn" href="https://wa.me/233505775698?text=Hello%20La%20Boul%E2%80%99Accra%2C%20I%20would%20like%20to%20order%3A%20">Order on WhatsApp</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=La+Boul%27Accra+bakery+2+Palm+St+Accra" target="_blank" rel="noopener">Directions</a>
+    </div>
+  </div>
+  <img class="rv" src="img/shelves.webp" alt="Shelves of La Boul’Accra products in the shop" loading="lazy">
+</section>
+</main>
+<footer><span>La Boul’Accra, East Legon</span><span>Fresh bread · viennoiseries · cakes</span></footer>
+
+<script>
+const B=document.body,hd=document.getElementById('hd'),nv=document.getElementById('nv'),bg=document.getElementById('bg');
+function go(){if(B.classList.contains('open'))return;B.classList.add('open');setTimeout(()=>B.classList.add('ready'),650)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){B.classList.add('open','ready')}else{addEventListener('load',()=>setTimeout(go,850));setTimeout(go,2500)}
+addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>innerHeight*.8),{passive:true});
+bg.onclick=()=>{const o=nv.classList.toggle('open');hd.classList.toggle('menu',o);bg.textContent=o?'✕':'☰';bg.setAttribute('aria-expanded',o)};
+nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');hd.classList.remove('menu');bg.textContent='☰'}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const pick={};
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick[g.dataset.g]=b.textContent;
+ if(g.dataset.g==='people')document.getElementById('sv').textContent='A cake for '+b.textContent+' people. We’ll confirm the size and price on WhatsApp.';upd()}));
+const send=document.getElementById('send');
+function upd(){const t=['Hello La Boul’Accra, I would like to order a cake.','For: '+(pick.people||'?')+' people','Flavour: '+(pick.flav||'not sure yet')];
+ const d=document.getElementById('dt').value,w=document.getElementById('wr').value.trim();if(d)t.push('Date: '+d);if(w)t.push('Writing: '+w);
+ send.href='https://wa.me/233505775698?text='+encodeURIComponent(t.join('\n'))}
+['dt','wr'].forEach(i=>document.getElementById(i).addEventListener('input',upd));upd();
+</script>
+
+<!-- jb-credit -->
+<div class="jb-credit" style="all:revert;display:block;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfcfcf;font:500 13px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:center;position:relative;z-index:1">Website designed by <b style="color:#fff;white-space:nowrap">Joseph Bortey</b> · <a href="tel:+233265768743" style="color:#fff;text-decoration:underline;white-space:nowrap">026 576 8743</a></div>
+<style>@media (max-width:760px){.jb-credit{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}</style>
+<img src="https://hits.sh/josephbortey2003-droid.github.io/laboulaccra-demo.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer" loading="eager">
+</body>
+</html>
